@@ -64,7 +64,7 @@ button{font:inherit;cursor:pointer}
 .fg .euclid svg{width:100%;max-width:none;margin:0}.ecap{min-height:4.6em;margin-top:6px;font-size:15px;line-height:1.55;font-weight:500}.ebtn{display:flex;gap:6px;margin-top:6px}.ebtn button{flex:1;padding:10px 4px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700;font-size:14px}.ecn{display:inline-block;width:1.3em;height:1.3em;line-height:1.3em;border-radius:50%;color:#fff;font-size:.8em;font-weight:900;text-align:center;vertical-align:middle;margin:0 .06em}.e1{background:#43a047}.e2{background:#1e88e5}.e3{background:#8e44ad}.e4{background:#e0524a}
 .fbox{border:2px dashed var(--accent);border-radius:12px;padding:10px 12px;text-align:center;font-weight:900;font-size:19px;margin-top:8px}
 .tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}.tb th,.tb td{border:1px solid var(--line);padding:6px 4px;text-align:center}.tb th{background:var(--bg)}
-#login input{width:100%;box-sizing:border-box;font-size:22px;padding:14px;border:2px solid var(--line);border-radius:12px;text-align:center;letter-spacing:2px;text-transform:uppercase;background:var(--card);color:var(--ink);margin:6px 0 10px}#lerr{color:#d9534f;font-weight:700;min-height:22px;text-align:center}#sent{text-align:center;font-size:14px;font-weight:700;margin:4px 0 8px}.who{font-size:13px;font-weight:700;text-align:center;margin:0 0 6px}</style>
+#login input{width:100%;box-sizing:border-box;font-size:22px;padding:14px;border:2px solid var(--line);border-radius:12px;text-align:center;letter-spacing:2px;text-transform:uppercase;background:var(--card);color:var(--ink);margin:6px 0 10px}#lerr{color:#d9534f;font-weight:700;min-height:22px;text-align:center}#sent{text-align:center;font-size:14px;font-weight:700;margin:4px 0 8px}.who{font-size:13px;font-weight:700;text-align:center;margin:0 0 6px}.sbar{display:flex;gap:8px;margin-top:14px}.sbar button{flex:1;min-width:0;padding:14px 2px;border-radius:14px;border:2px solid var(--ink);font-weight:900;font-size:13px;background:var(--card);color:var(--ink);line-height:1.25;white-space:nowrap}.sbar .main{background:var(--accent);color:#fff;margin-top:0;width:auto;font-size:13px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -72,7 +72,7 @@ button{font:inherit;cursor:pointer}
 <section id="login" class="hide"><h1>내 코드<br><span>입력</span></h1><p class="sub">선생님께 받은 개인 코드를 입력해 주세요. 처음 한 번만 입력하면 돼요.</p><input id="code" type="text" maxlength="20" autocomplete="off" placeholder="예) PI-1234"><div id="lerr"></div><button class="main" id="lgo">시작하기</button></section>
 <section id="folders"><h1>공식 외우기<br><span>퀴즈</span></h1><p class="sub">단원 폴더를 골라 주세요.</p><div id="flist"></div><div class="who" id="who"></div><button class="back" id="relog" style="display:none">내 코드 바꾸기</button></section>
 <section id="home" class="hide"><button class="back" id="back">← 단원 폴더</button><h1 id="uh"></h1><p class="sub">먼저 공식 외우기로 공부하고 퀴즈로 확인해 보세요. 문제는 할 때마다 무작위로 섞여서 나오고, 틀린 문제는 마지막 문제 뒤에 이어서 다시 나와요.</p><button class="main alt" id="sbtn">📖 공식 외우기</button><button class="main alt" id="startAll"></button><button class="main" id="start"></button><button class="main alt" id="fillBtn"></button></section>
-<section id="study" class="hide"><button class="back" id="sback">← 단원으로</button><h1 id="sh"></h1><div id="slist"></div><button class="main" id="sgo">퀴즈 풀러 가기</button></section>
+<section id="study" class="hide"><button class="back" id="sback">← 단원으로</button><h1 id="sh"></h1><div id="slist"></div><div class="sbar"><button type="button" id="sfirst">🏠 처음 화면</button><button type="button" class="main" id="sgo">퀴즈 풀러 가기</button><button type="button" id="sfill">✏️ 네모 채우기</button></div></section>
 <section id="quiz" class="hide"><div class="bar"><i id="pg"></i></div><div class="meta"><span id="cnt"></span><span id="left"></span></div><div class="q" id="qt"></div><div id="fig"></div><div id="res" class="res hide"></div><div id="opts"></div><button class="main hide" id="chk">확인</button><div id="exp" class="exp hide"></div><button class="main hide" id="next">다음 문제</button></section>
 <section id="end" class="hide"><h1>끝! <span>🎉</span></h1><div class="card" style="text-align:center"><div class="sub" style="margin:0">처음부터 바로 맞힌 문제</div><div class="score" id="sc"></div><div id="msg" style="font-weight:700;margin-top:6px"></div></div><div id="sent"></div><p class="sub" style="text-align:center">이 화면을 캡처해서 선생님께 보내 주세요.</p><button class="main" id="again">다시 도전</button><button class="main alt" id="other">다른 단원 폴더</button></section>
 </div>
@@ -203,7 +203,7 @@ function finish(){
  show("end");report(n);
 }
 $("next").onclick=go;
-$("sbtn").onclick=openStudy;$("sback").onclick=()=>show("home");$("sgo").onclick=()=>start(Math.min(20,Q.length),"mc");
+$("sbtn").onclick=openStudy;$("sback").onclick=()=>show("home");$("sgo").onclick=()=>start(Math.min(20,Q.length),"mc");$("sfirst").onclick=()=>show("folders");$("sfill").onclick=()=>start(Math.min(20,cur.B.length),"fill");
 $("again").onclick=()=>show("home");$("other").onclick=folders;$("back").onclick=folders;
 const API="https://script.google.com/macros/s/AKfycby1pU4FrZSO6QVMary6j9bv1B2AvjWxkVNX95sMKZ9YTrT9_XEll1UTH7RLJpuZyBu8/exec";const GRADE="중2";
 let ME=null;
